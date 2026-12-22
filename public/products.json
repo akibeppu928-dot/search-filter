@@ -1,0 +1,272 @@
+[
+ {
+  "id": 1,
+  "name": "段ボール箱 60サイズ",
+  "sku": "BOX-060",
+  "category": "梱包資材",
+  "stock": 120,
+  "price": 85,
+  "location": "B-02"
+ },
+ {
+  "id": 2,
+  "name": "段ボール箱 80サイズ",
+  "sku": "BOX-080",
+  "category": "梱包資材",
+  "stock": 96,
+  "price": 110,
+  "location": "C-03"
+ },
+ {
+  "id": 3,
+  "name": "段ボール箱 100サイズ",
+  "sku": "BOX-100",
+  "category": "梱包資材",
+  "stock": 64,
+  "price": 150,
+  "location": "A-04"
+ },
+ {
+  "id": 4,
+  "name": "気泡緩衝材 ロール",
+  "sku": "CSH-010",
+  "category": "梱包資材",
+  "stock": 18,
+  "price": 1800,
+  "location": "B-05"
+ },
+ {
+  "id": 5,
+  "name": "クラフト紙 緩衝材",
+  "sku": "CSH-020",
+  "category": "梱包資材",
+  "stock": 42,
+  "price": 1250,
+  "location": "C-06"
+ },
+ {
+  "id": 6,
+  "name": "発泡スチロール 保冷箱",
+  "sku": "FOM-030",
+  "category": "梱包資材",
+  "stock": 30,
+  "price": 420,
+  "location": "A-07"
+ },
+ {
+  "id": 7,
+  "name": "OPPテープ 透明 48mm",
+  "sku": "TPE-048",
+  "category": "テープ・ラベル",
+  "stock": 240,
+  "price": 168,
+  "location": "B-08"
+ },
+ {
+  "id": 8,
+  "name": "布テープ 50mm",
+  "sku": "TPE-050",
+  "category": "テープ・ラベル",
+  "stock": 75,
+  "price": 320,
+  "location": "C-09"
+ },
+ {
+  "id": 9,
+  "name": "出荷ラベル A6 サーマル",
+  "sku": "LBL-A06",
+  "category": "テープ・ラベル",
+  "stock": 35,
+  "price": 980,
+  "location": "A-10"
+ },
+ {
+  "id": 10,
+  "name": "商品ラベル 40×30mm",
+  "sku": "LBL-430",
+  "category": "テープ・ラベル",
+  "stock": 58,
+  "price": 640,
+  "location": "B-11"
+ },
+ {
+  "id": 11,
+  "name": "取扱注意シール ワレモノ",
+  "sku": "LBL-FRG",
+  "category": "テープ・ラベル",
+  "stock": 110,
+  "price": 45,
+  "location": "C-12"
+ },
+ {
+  "id": 12,
+  "name": "安全靴 26.5cm",
+  "sku": "SAF-265",
+  "category": "安全用品",
+  "stock": 12,
+  "price": 5800,
+  "location": "A-01"
+ },
+ {
+  "id": 13,
+  "name": "作業用手袋 滑り止め",
+  "sku": "SAF-GLV",
+  "category": "安全用品",
+  "stock": 150,
+  "price": 210,
+  "location": "B-02"
+ },
+ {
+  "id": 14,
+  "name": "反射ベスト",
+  "sku": "SAF-VST",
+  "category": "安全用品",
+  "stock": 20,
+  "price": 1400,
+  "location": "C-03"
+ },
+ {
+  "id": 15,
+  "name": "ヘルメット 白",
+  "sku": "SAF-HLM",
+  "category": "安全用品",
+  "stock": 9,
+  "price": 2300,
+  "location": "A-04"
+ },
+ {
+  "id": 16,
+  "name": "耐切創手袋",
+  "sku": "SAF-CUT",
+  "category": "安全用品",
+  "stock": 24,
+  "price": 780,
+  "location": "B-05"
+ },
+ {
+  "id": 17,
+  "name": "ハンドパレットトラック",
+  "sku": "EQP-HPT",
+  "category": "搬送機器",
+  "stock": 4,
+  "price": 38000,
+  "location": "C-06"
+ },
+ {
+  "id": 18,
+  "name": "台車 折りたたみ",
+  "sku": "EQP-CRT",
+  "category": "搬送機器",
+  "stock": 7,
+  "price": 9800,
+  "location": "A-07"
+ },
+ {
+  "id": 19,
+  "name": "プラスチックパレット",
+  "sku": "EQP-PLT",
+  "category": "搬送機器",
+  "stock": 28,
+  "price": 4200,
+  "location": "B-08"
+ },
+ {
+  "id": 20,
+  "name": "結束バンド 300mm",
+  "sku": "EQP-TIE",
+  "category": "搬送機器",
+  "stock": 90,
+  "price": 15,
+  "location": "C-09"
+ },
+ {
+  "id": 21,
+  "name": "ストレッチフィルム",
+  "sku": "EQP-STR",
+  "category": "搬送機器",
+  "stock": 33,
+  "price": 1100,
+  "location": "A-10"
+ },
+ {
+  "id": 22,
+  "name": "A4コピー用紙 500枚",
+  "sku": "OFC-A4P",
+  "category": "事務用品",
+  "stock": 50,
+  "price": 520,
+  "location": "B-11"
+ },
+ {
+  "id": 23,
+  "name": "油性ペン 黒",
+  "sku": "OFC-PEN",
+  "category": "事務用品",
+  "stock": 200,
+  "price": 95,
+  "location": "C-12"
+ },
+ {
+  "id": 24,
+  "name": "バーコードリーダー",
+  "sku": "OFC-BCR",
+  "category": "事務用品",
+  "stock": 6,
+  "price": 12800,
+  "location": "A-01"
+ },
+ {
+  "id": 25,
+  "name": "伝票ファイル",
+  "sku": "OFC-FIL",
+  "category": "事務用品",
+  "stock": 45,
+  "price": 260,
+  "location": "B-02"
+ },
+ {
+  "id": 26,
+  "name": "ホワイトボード 小",
+  "sku": "OFC-WBD",
+  "category": "事務用品",
+  "stock": 5,
+  "price": 3600,
+  "location": "C-03"
+ },
+ {
+  "id": 27,
+  "name": "ほうき・ちりとりセット",
+  "sku": "CLN-BRM",
+  "category": "清掃用品",
+  "stock": 14,
+  "price": 780,
+  "location": "A-04"
+ },
+ {
+  "id": 28,
+  "name": "業務用ウェットシート",
+  "sku": "CLN-WET",
+  "category": "清掃用品",
+  "stock": 27,
+  "price": 640,
+  "location": "B-05"
+ },
+ {
+  "id": 29,
+  "name": "ゴミ袋 45L 100枚",
+  "sku": "CLN-BAG",
+  "category": "清掃用品",
+  "stock": 60,
+  "price": 890,
+  "location": "C-06"
+ },
+ {
+  "id": 30,
+  "name": "ダストモップ",
+  "sku": "CLN-MOP",
+  "category": "清掃用品",
+  "stock": 11,
+  "price": 2100,
+  "location": "A-07"
+ }
+]

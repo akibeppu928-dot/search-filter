@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 在庫検索(サンプル)
 
-## Getting Started
+実案件チャレンジ 初級 No.06「検索フォーム＋フィルタ表示」。倉庫の備品30点(すべて架空データ)を、キーワードとカテゴリで絞り込む画面です。
 
-First, run the development server:
+## できること
+- `public/products.json`(30件)を fetch して一覧表示
+- キーワード検索(商品名・品番・保管場所。スペース区切りでAND検索、全角半角・大文字小文字は区別しない)
+- カテゴリのタグで絞り込み(キーワードと同時に使える)
+- 検索条件をURLクエリ(`?q=...&category=...`)に反映。リロードやURL共有で同じ結果を再現
+- 0件のときは空状態の表示と「条件をクリア」ボタン
 
+## 技術
+Next.js (App Router) + Tailwind CSS + URL searchParams。絞り込みの処理は `lib/products.ts` に切り出し、画面は `app/product-search.tsx`。
+
+## 動かし方
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # 本番ビルド
+node --test lib/products.test.ts   # テスト(Node 22.6以上)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 確認したこと
+- テスト10件が通る(絞り込み・URLの往復・全角半角・0件・30件の絞り込み1000回の最大が100ms未満)
+- 本番ビルドで画面を操作し、入力から一覧の更新まで26〜34ms(描画2フレームを含む計測)
+- 条件つきURLを開き直すと、キーワード・カテゴリ・結果が再現される
+- 0件のときの表示が出る
+- 幅320・360・375・390・430・1280で横はみ出しなし(計測)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 確認していないこと
+- スマホ実機での表示と操作
+- 日本語入力(変換中)の細かい挙動の実機確認
