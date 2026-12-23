@@ -5,6 +5,7 @@ import {
   ALL,
   categoriesOf,
   filterProducts,
+  normalizeCategory,
   parseQuery,
   toQueryString,
   type Product,
@@ -36,6 +37,13 @@ test("全角・半角と大文字・小文字の違いを吸収する", () => {
   assert.ok(a.length > 0);
 });
 
+test("ひらがなでもカタカナの商品名が見つかる", () => {
+  const hira = filterProducts(products, { q: "てーぷ", category: ALL });
+  const kata = filterProducts(products, { q: "テープ", category: ALL });
+  assert.ok(kata.length > 0);
+  assert.deepEqual(hira, kata);
+});
+
 test("スペース区切りはAND検索", () => {
   const r = filterProducts(products, { q: "段ボール 80", category: ALL });
   assert.equal(r.length, 1);
@@ -60,6 +68,14 @@ test("URLクエリの往復で条件が再現される", () => {
 
 test("カテゴリは6種類", () => {
   assert.equal(categoriesOf(products).length, 6);
+});
+
+test("一覧に無いカテゴリは「すべて」として扱う", () => {
+  const categories = categoriesOf(products);
+  const unknown = normalizeCategory({ q: "テープ", category: "旧カテゴリ" }, categories);
+  assert.deepEqual(unknown, { q: "テープ", category: ALL });
+  const known = { q: "", category: "安全用品" };
+  assert.deepEqual(normalizeCategory(known, categories), known);
 });
 
 test("絞り込みは100ms以内(30件・1000回の最大値で確認)", () => {

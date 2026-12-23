@@ -28,7 +28,12 @@ export function toQueryString(query: Query): string {
   return sp.toString();
 }
 
-const norm = (s: string) => s.normalize("NFKC").toLowerCase();
+/** 全角半角・大文字小文字・ひらがなカタカナの違いをそろえる */
+const norm = (s: string) =>
+  s
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
 /** 商品名・品番・保管場所をスペース区切りのAND検索 + カテゴリ絞り込み */
 export function filterProducts(products: Product[], query: Query): Product[] {
@@ -42,4 +47,9 @@ export function filterProducts(products: Product[], query: Query): Product[] {
 
 export function categoriesOf(products: Product[]): string[] {
   return Array.from(new Set(products.map((p) => p.category)));
+}
+
+/** 一覧に無いカテゴリ(名前を変える前の共有URLなど)は「すべて」として扱う */
+export function normalizeCategory(query: Query, categories: string[]): Query {
+  return categories.includes(query.category) ? query : { ...query, category: ALL };
 }

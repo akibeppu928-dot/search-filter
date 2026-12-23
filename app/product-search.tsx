@@ -6,6 +6,7 @@ import {
   ALL,
   categoriesOf,
   filterProducts,
+  normalizeCategory,
   parseQuery,
   toQueryString,
   type Product,
@@ -44,10 +45,9 @@ export default function ProductSearch() {
   }
 
   const categories = useMemo(() => (products ? categoriesOf(products) : []), [products]);
-  const results = useMemo(
-    () => (products ? filterProducts(products, query) : []),
-    [products, query],
-  );
+  // カテゴリの一覧は読み込み後に分かるので、表示と絞り込みに使う条件はここでそろえる
+  const effective = normalizeCategory(query, categories);
+  const results = products ? filterProducts(products, effective) : [];
 
   if (error) {
     return (
@@ -60,7 +60,7 @@ export default function ProductSearch() {
     return <p className="py-10 text-center text-slate-500">読み込み中…</p>;
   }
 
-  const isFiltered = query.q.trim() !== "" || query.category !== ALL;
+  const isFiltered = effective.q.trim() !== "" || effective.category !== ALL;
 
   return (
     <div className="space-y-5">
@@ -72,7 +72,7 @@ export default function ProductSearch() {
           id="q"
           type="search"
           value={query.q}
-          onChange={(e) => update({ ...query, q: e.target.value })}
+          onChange={(e) => update({ ...effective, q: e.target.value })}
           placeholder="例: テープ、BOX-080、A-03"
           className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30"
         />
@@ -80,13 +80,13 @@ export default function ProductSearch() {
 
       <div role="group" aria-label="カテゴリ" className="flex flex-wrap gap-2">
         {[ALL, ...categories].map((c) => {
-          const active = query.category === c;
+          const active = effective.category === c;
           return (
             <button
               key={c}
               type="button"
               aria-pressed={active}
-              onClick={() => update({ ...query, category: c })}
+              onClick={() => update({ ...effective, category: c })}
               className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${
                 active
                   ? "border-teal-700 bg-teal-700 text-white"
